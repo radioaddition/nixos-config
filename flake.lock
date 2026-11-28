@@ -586,11 +586,19 @@
         ]
       },
       "locked": {
+<<<<<<< HEAD
         "lastModified": 1795909886,
         "narHash": "sha256-glHik9vba4q4tKPwtDx9pLlA5sS8T7VBzVIgAsf/oZQ=",
         "owner": "wamserma",
         "repo": "flake-programs-sqlite",
         "rev": "24af242dc778afb6a609dca109b2c3fa3b2ef1f7",
+=======
+        "lastModified": 1795901699,
+        "narHash": "sha256-UuFKeKUfQX43Nq0WBh5I2qPB/ZNSywF2Xy4aW+wWWWM=",
+        "owner": "wamserma",
+        "repo": "flake-programs-sqlite",
+        "rev": "f2932c9b1ab0c0ea08aa990059bb3992b8f89e6f",
+>>>>>>> 9f39913 (flake.lock: Update)
         "type": "github"
       },
       "original": {
