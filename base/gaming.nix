@@ -43,14 +43,14 @@
       updater.splash = "vendor";
       user = "radioaddition";
     };
-    devices.steamdeck.enable = false;
+    devices.steamdeck.enable = lib.mkDefault false;
     decky-loader.enable = true;
     steamos = {
       useSteamOSConfig = true;
       enableZram = false;
       enableProductSerialAccess = false;
     };
-    # steamos.enableMesaPatches = false;
+    steamos.enableVendorMesa = true;
     hardware.has.amd.gpu = true;
   };
 
@@ -60,8 +60,8 @@
     # Disable usbguard in gaming mode for controllers
     services.usbguard.enable = lib.mkForce false;
 
-    # Switch to a more perfomant secure memory allocator
-    # environment.memoryAllocator.provider = lib.mkForce "graphene-hardened-light";
+    # Switch to a more perfomant secure memory allocator (if applicable)
+    # environment.memoryAllocator.provider = lib.mkForce "scudo";
     # environment.variables.SCUDO_OPTIONS = "zero_contents=1";
 
     # Disable kernel hardening in gaming mode for performance

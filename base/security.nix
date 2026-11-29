@@ -130,7 +130,7 @@
       "iommu.passthrough=0"
       "iommu.strict=1"
       "iommu=force"
-      "kvm-intel.vmentry_l1d_flush=always"
+      # "kvm-intel.vmentry_l1d_flush=always"
       "l1d_flush=on"
       "lockdown=confidentiality"
       "mitigations=auto,nosmt"

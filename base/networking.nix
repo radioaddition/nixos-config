@@ -26,10 +26,10 @@
   services.ntp.enable = true;
 
   # systemd-networkd
-  boot.initrd.systemd.network.enable = true;
-  services.networkd-dispatcher.enable = true;
-  networking.useNetworkd = true;
-  systemd.network.enable = true;
+  # boot.initrd.systemd.network.enable = true;
+  # services.networkd-dispatcher.enable = true;
+  # networking.useNetworkd = true;
+  # systemd.network.enable = true;
 
   # systemd-resolved
   networking.nameservers = [
