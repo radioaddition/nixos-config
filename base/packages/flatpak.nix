@@ -150,11 +150,6 @@
         appId = "org.keepassxc.KeePassXC";
         origin = "flathub";
       }
-      # LLM app
-      {
-        appId = "io.github.qwersyk.Newelle";
-        origin = "flathub";
-      }
       # LocalSend
       {
         appId = "org.localsend.localsend_app";
@@ -228,6 +223,11 @@
       # Torrhunt
       {
         appId = "com.ktechpit.torrhunt";
+        origin = "flathub";
+      }
+      # Tuba, fediverse client
+      {
+        appId = "dev.geopjr.Tuba";
         origin = "flathub";
       }
       # Video wallpaper

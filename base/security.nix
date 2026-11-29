@@ -123,10 +123,10 @@
   boot = {
     # Define kernel paramaters
     kernelParams = [
-      "amd_iommu=force_isolation"
+      # "amd_iommu=force_isolation"
       "debugfs=off"
       "init_on_alloc=1"
-      # "init_on_free=1"
+      "init_on_free=1"
       "iommu.passthrough=0"
       "iommu.strict=1"
       "iommu=force"
@@ -141,7 +141,7 @@
       "random.trust_bootloader=off"
       "random.trust_cpu=off"
       "randomize_kstack_offset=on"
-      # "slab_nomerge"
+      "slab_nomerge"
       "spec_store_bypass_disable=auto"
       "spectre_v2=on"
       "vsyscall=none"

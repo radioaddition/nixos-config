@@ -53,7 +53,7 @@ in
     menu.unify
     miracode
     monocraft
-    mpv
+    unstable.mpv
     nh
     nixd
     perl
@@ -68,7 +68,6 @@ in
     statix
     tealdeer
     topgrade
-    tuba
     up
     usbtop
     wget
