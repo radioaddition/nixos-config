@@ -19,4 +19,11 @@ in
     publicKeys = users ++ systems ++ [ master ];
     armor = true;
   };
+  "lukspass-framework.age" = {
+    publicKeys = [
+      radioaddition_galith
+      master
+    ];
+    armor = true;
+  };
 }

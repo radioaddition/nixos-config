@@ -30,9 +30,9 @@
   };
 
   # Set host-specific variables for gaming mode
-  specialisation.gaming-mode.configuration = {
-    jovian.steam.desktopSession = "gnome";
-    services.displayManager.gdm.enable = lib.mkForce false;
-  };
+  # specialisation.gaming-mode.configuration = {
+  #   jovian.steam.desktopSession = "gnome";
+  #   services.displayManager.gdm.enable = lib.mkForce false;
+  # };
 
 }

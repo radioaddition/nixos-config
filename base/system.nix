@@ -109,7 +109,7 @@
     };
 
     # Enable silent boot
-    consoleLogLevel = 0;
+    consoleLogLevel = lib.mkDefault 0;
     kernelParams = [
       "quiet"
       "splash"

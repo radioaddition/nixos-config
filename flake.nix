@@ -22,6 +22,14 @@
 
     # Extra inputs
     deploy-rs.url = "github:serokell/deploy-rs";
+    nixos-anywhere = {
+      url = "github:nix-community/nixos-anywhere";
+      inputs = {
+        disko.follows = "disko";
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt";
+      };
+    };
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -39,7 +47,10 @@
     };
     # In case normal unstable breaks
     # jovian-ref.url = "github:nixos/nixpkgs/8f3e1f807051e32d8c95cd12b9b421623850a34d";
-    treefmt.url = "github:numtide/treefmt-nix";
+    treefmt = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     neovim.url = "https://codeberg.org/radioaddition/nixvim/archive/main.tar.gz";
     disko = {
       url = "github:nix-community/disko/latest";
@@ -142,6 +153,7 @@
           glow
           gum
           inputs.disko.packages.x86_64-linux.default
+          inputs.nixos-anywhere.packages.${stdenv.hostPlatform.system}.default
           menu.rbld
           menu.unify
           menu.fuiska
@@ -175,18 +187,18 @@
           system = "x86_64-linux";
           specialArgs = {
             inherit inputs;
-            stable = import inputs.stable {
+            unstable = import inputs.unstable {
               system = "x86_64-linux";
               config.allowUnfree = true;
             };
-            gaming = import inputs.jovian-ref {
-              system = "x86_64-linux";
-              config.allowUnfree = true;
-            };
+            # gaming = import inputs.jovian-ref {
+            #   system = "x86_64-linux";
+            #   config.allowUnfree = true;
+            # };
           };
           modules = [
             ./base/DEs/gnome.nix
-            ./base/gaming.nix
+            # ./base/gaming.nix
             ./base/networking.nix
             ./base/packages/flatpak.nix
             ./base/packages/nix.nix

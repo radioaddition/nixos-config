@@ -23,7 +23,7 @@
             content = {
               type = "luks";
               name = "crypted";
-              #passwordFile = "/tmp/passwordfile";
+              # passwordFile = "/tmp/lukspass";
               settings = {
                 # keyFile = "/tmp/secret.key";
                 allowDiscards = true;

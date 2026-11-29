@@ -27,6 +27,14 @@
     enableSSHSupport = true;
   };
 
+  # Define luks passwords per host (sysem config for remote builds, access managed by keys)
+  age.secrets = {
+    lukspass-framework = {
+      file = ../secrets/lukspass-framework.age;
+      owner = "root";
+    };
+  };
+
   # Restrict Nix access
   nix.settings.allowed-users = [ "radioaddition" ];
   # nix.settings.trusted-users = [ "radioaddition" ];
