@@ -87,6 +87,7 @@ in
     trustedInterfaces = [
       config.services.tailscale.interfaceName
       "virbr0"
+      "waydroid0"
     ];
   };
   #' Or disable the firewall altogether.
