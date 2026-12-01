@@ -13,6 +13,9 @@
   # Extend timeout of home-manager service so it doesn't fail
   systemd.services.home-manager-radioaddition.serviceConfig.TimeoutStartSec = lib.mkForce 600;
 
+  # Disable usbguard toggle for usb hotspot
+  services.usbguard.enable = false;
+
   # Enable fingerprint reader support
   services.fprintd = {
     enable = true;
