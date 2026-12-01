@@ -20,6 +20,11 @@
         appId = "com.usebottles.bottles";
         origin = "flathub";
       }
+      # Bouncer, firewall zone management
+      {
+        appId = "io.github.justinrdonnelly.bouncer";
+        origin = "flathub";
+      }
       # Dino
       {
         appId = "im.dino.Dino";

@@ -71,6 +71,10 @@ in
 
   # Configure the firewall.
   networking.nftables.enable = true;
+  services.firewalld = {
+    enable = true;
+    settings.DefaultZone = "drop";
+  };
   networking.firewall = {
     allowedTCPPorts = [
       25565 # minecraft

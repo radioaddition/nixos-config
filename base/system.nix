@@ -156,7 +156,10 @@
   virtualisation = {
     kvmgt.enable = true;
     libvirtd.enable = true;
-    waydroid.enable = true;
+    waydroid = {
+      enable = true;
+      package = pkgs.waydroid-nftables;
+    };
     podman = {
       enable = true;
       dockerCompat = true;
