@@ -18,6 +18,10 @@ in
   # Force apps to use native wayland
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
+  # Use GSConnect instead of default kdeconnect
+  programs.kdeconnect.package = pkgs.gnomeExtensions.gsconnect;
+
+  # Exclude some preinstalled GNOME apps
   environment.gnome.excludePackages = with pkgs; [
     yelp
     cheese

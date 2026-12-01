@@ -197,6 +197,8 @@
             # };
           };
           modules = [
+            ./hosts/framework/configuration.nix
+            ./hosts/framework/hardware-configuration.nix
             ./base/DEs/gnome.nix
             # ./base/gaming.nix
             ./base/networking.nix
@@ -206,11 +208,10 @@
             ./base/shells/fish.nix
             ./base/system.nix
             ./base/users.nix
-            ./hosts/framework/configuration.nix
-            ./hosts/framework/hardware-configuration.nix
             ./init/disko.nix
             ./init/filesystem.nix
             disko.nixosModules.disko
+            inputs.agenix.nixosModules.default
             # lix-module.nixosModules.default
             nixos-hardware.nixosModules.framework-13-7040-amd
           ];

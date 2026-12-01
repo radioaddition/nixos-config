@@ -131,7 +131,7 @@
     '';
 
     # Use default kernel temporarily so I don't have to build it locally
-    kernelPackages = pkgs.linuxPackagesFor pkgs.linuxKernel.kernels.linux_xanmod_stable;
+    kernelPackages = pkgs.linuxPackagesFor pkgs.linuxKernel.kernels.linux_7_3;
     # Pin kernel version
     # kernelPackages = pkgs.linuxPackagesFor (
     #   pkgs.linuxKernel.kernels.linux_latest.override {

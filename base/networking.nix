@@ -1,4 +1,13 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  lib,
+  inputs,
+  ...
+}:
+let
+  unstable = inputs.unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   #' Configure network proxy if necessary
   #- networking.proxy.default = "http://user:password@proxy:port/";
@@ -19,7 +28,11 @@
   # NetworkManager
   networking.networkmanager = {
     enable = true;
-    wifi.macAddress = "random";
+    package = unstable.networkmanager;
+    wifi = {
+      macAddress = "stable-ssid";
+      scanRandMacAddress = false;
+    };
   };
 
   # NTP
@@ -54,7 +67,6 @@
   # KDE Connect
   programs.kdeconnect = {
     enable = true;
-    # package = pkgs.valent;
   };
 
   # Configure the firewall.

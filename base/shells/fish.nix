@@ -1,23 +1,29 @@
-{ pkgs, ... }:
 {
-  ## Enable fish
+  pkgs,
+  inputs,
+  ...
+}:
+let
+  unstable = inputs.unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
+{
+  ## Enable fish by default in interactive sessions (system scripts & units still run on bash)
   users.defaultUserShell = pkgs.bash;
   environment.shells = [
     pkgs.bash
     pkgs.fish
   ];
+  programs.bash = {
+    interactiveShellInit = "exec fish";
+  };
+
   environment.systemPackages = with pkgs; [
-    atuin
+    unstable.atuin
     babelfish
     starship
     yazi
     zoxide
   ];
-
-  # Use bash as system shell, and only use fish in interactive sessions
-  programs.bash = {
-    interactiveShellInit = "exec fish";
-  };
 
   # Fish options
   programs.fish = {

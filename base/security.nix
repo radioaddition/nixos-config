@@ -52,7 +52,7 @@
   # USBGuard
   users.users.radioaddition.packages = [ pkgs.usbguard-notifier ];
   services.usbguard = {
-    enable = true;
+    enable = lib.mkDefault true;
     presentControllerPolicy = "apply-policy";
     IPCAllowedUsers = [
       "root"
